@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Upload</title>
+</head>
+<body>
+
+<h2>Upload Image</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Upload</button>
+</form>
+
+<hr>
+
+<h3>Uploaded Images</h3>
+
+{% for img in images %}
+    <img src="{{ img.image.url }}" width="200">
+{% empty %}
+    <p>No images yet</p>
+{% endfor %}
+
+</body>
+</html>
